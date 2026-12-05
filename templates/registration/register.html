@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Реєстрація | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="register-page">
+    <div class="register-heading">
+        <span class="eyebrow">TASKFLOW / НОВИЙ АКАУНТ</span>
+        <h1>Створіть свій <span>простір.</span></h1>
+        <p>Зареєструйтеся, щоб планувати завдання та стежити за прогресом.</p>
+    </div>
+
+    <div class="register-card">
+        <h2>Реєстрація</h2>
+        <p class="register-subtitle">Заповніть дані для нового акаунта.</p>
+        <form method="post" class="register-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="register-errors">{{ form.non_field_errors }}</div>{% endif %}
+            {% for field in form %}
+                <div class="register-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<div class="register-help">{{ field.help_text|safe }}</div>{% endif %}
+                    {% for error in field.errors %}<div class="register-field-error">{{ error }}</div>{% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="register-submit">Створити акаунт <span>→</span></button>
+        </form>
+        <p class="login-register-link">Вже маєте акаунт? <a href="{% url 'login' %}">Увійти</a></p>
+    </div>
+</div>
+{% endblock %}
